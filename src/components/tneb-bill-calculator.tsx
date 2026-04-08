@@ -20,7 +20,7 @@ const DOMESTIC_SLABS_ABOVE500 = [
 
 const TAX_RATE = 0.05;
 
-function calculate(units, mode) {
+function calculate(units: number, mode: string) {
   const slabs = units <= 500 ? DOMESTIC_SLABS_UNDER500 : DOMESTIC_SLABS_ABOVE500;
   let remaining = units;
   let totalEnergy = 0;

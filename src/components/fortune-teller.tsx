@@ -37,16 +37,16 @@ const FORTUNE_CATEGORIES = [
 ];
 
 export default function MysticMojo() {
-  const [form, setForm] = useState({});
+  const [form, setForm] = useState<Record<string, string>>({});
   const [fortune, setFortune] = useState("");
   const [loading, setLoading] = useState(false);
   const [phase, setPhase] = useState(0);
   const [category, setCategory] = useState(FORTUNE_CATEGORIES[0]);
   const [showForm, setShowForm] = useState(true);
-  const [history, setHistory] = useState([]);
-  const [stars, setStars] = useState([]);
-  const fortuneRef = useRef(null);
-  const intervalRef = useRef(null);
+  const [history, setHistory] = useState<Array<{ text: string; category: string; time: string }>>([]);
+  const [stars, setStars] = useState<Array<{ id: number; left: number; top: number; size: number; delay: number; duration: number }>>([]);
+  const fortuneRef = useRef<HTMLDivElement>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval>>(null);
 
   useEffect(() => {
     const s = Array.from({ length: 60 }, (_, i) => ({
@@ -60,7 +60,7 @@ export default function MysticMojo() {
     setStars(s);
   }, []);
 
-  const updateField = (key, val) => setForm(p => ({ ...p, [key]: val }));
+  const updateField = (key: string, val: string) => setForm(p => ({ ...p, [key]: val }));
 
   const canSubmit = FIELDS.filter(f => f.required).every(f => form[f.key]?.toString().trim());
 
@@ -108,7 +108,7 @@ Be creative, absurd, witty and culturally aware. Reference their city, job, pets
       });
 
       const data = await response.json();
-      const text = data.content?.map(b => b.text || "").join("\n") || "The spirits are confused. Try again!";
+      const text = data.content?.map((b: { text?: string }) => b.text || "").join("\n") || "The spirits are confused. Try again!";
       
       clearInterval(intervalRef.current);
       setFortune(text);
@@ -229,7 +229,7 @@ Be creative, absurd, witty and culturally aware. Reference their city, job, pets
                       }}
                     >
                       <option value="">{f.placeholder}</option>
-                      {f.options.map(o => <option key={o} value={o}>{o}</option>)}
+                      {f.options?.map(o => <option key={o} value={o}>{o}</option>)}
                     </select>
                   ) : (
                     <input
